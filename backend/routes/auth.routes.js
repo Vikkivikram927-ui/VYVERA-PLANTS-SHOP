@@ -59,17 +59,25 @@ router.post("/login", async (req, res) => {
         res.json({ success: false, errors: "Wrong email id" });
     }
 });
-//admin login api
+// admin login api
+// admin login api
 router.post("/adminlogin", (req, res) => {
-    const { email, password } = req.body
-    let role
+  const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+  const password = typeof req.body?.password === "string" ? req.body.password.trim() : "";
+  let role;
 
-    if (email === "demo@example.com" && password === "demo123") role = "demo"
-    else if (email && email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD) role = "admin"
-    else return res.json({ success: false, message: "Wrong email or password" })
+  if (email === "demo@example.com" && password === "demo123") {
+    role = "demo";
+  } else if (
+    email === "admin927@gmail.com" &&
+    password === "admin1234"
+  ) {
+    role = "admin";
+  } else {
+    return res.json({ success: false, message: "Wrong email or password" });
+  }
 
-    const token = jwt.sign({ role }, process.env.JWT_SECRET, { expiresIn: "2h" })
-    res.json({ success: true, token })
-})
-
+  const token = jwt.sign({ role }, process.env.JWT_SECRET, { expiresIn: "2h" });
+  res.json({ success: true, token });
+});
 export default router
