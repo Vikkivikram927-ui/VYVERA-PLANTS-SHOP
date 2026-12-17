@@ -21,7 +21,6 @@ function AddtocartPage() {
 
     const ListofProductItmes = (e) => {
         setProductsItems({ ...productItem, [e.target.name]: e.target.value })
-
     }
 
     const Add_product = async () => {
@@ -35,8 +34,7 @@ function AddtocartPage() {
 
         await fetch(`${API}/upload`,
             {
-                method: "POST",
-                headers: {
+                method: "POST",                headers: {
                     Accept: "application/json"
                 },
                 body: formData

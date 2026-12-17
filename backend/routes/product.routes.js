@@ -8,7 +8,7 @@ router.post('/addproducts', async (req, res, next) => {
     try {
         const products = await Products.find({})
         const id = products.length > 0 ? products.slice(-1)[0].id + 1 : 1
-        const newProduct = new Productschema({
+        const newProduct = new Products({
             id,
             name: req.body.name,
             price: req.body.price,
