@@ -4,7 +4,7 @@ import ListProduct from "../component/Listproduct/ListProduct"
 import SideBar from "../component/sidebar/sidebar"
 import Login from "../component/login/Login"
 import { Route, Routes, Navigate } from "react-router-dom"
-import "./Admin.css"
+
 
 function Admin() {
     const [loggedIn, setLoggedIn] = useState(!!localStorage.getItem("token"))

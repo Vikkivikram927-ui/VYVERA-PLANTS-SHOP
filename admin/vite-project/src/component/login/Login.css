@@ -54,3 +54,31 @@
 .login-box button:hover {
     opacity: 0.85;
 }
+@media (max-width: 768px) {
+    form,
+    .login-box,
+    .login-card,
+    .login-container {
+        min-height: auto;
+        height: auto;
+        padding: 16px;
+        gap: 10px;
+    }
+
+    input {
+        padding: 8px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    form,
+    .login-box,
+    .login-card,
+    .login-container {
+        padding: 2px;
+        gap: 8px;
+    }
+    .login-box{
+        margin-top: -300px;
+    }
+}
