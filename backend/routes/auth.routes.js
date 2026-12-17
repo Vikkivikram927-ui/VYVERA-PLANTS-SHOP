@@ -59,7 +59,7 @@ router.post("/login", async (req, res) => {
         res.json({ success: false, errors: "Wrong email id" });
     }
 });
-// admin login api
+
 // admin login api
 router.post("/adminlogin", (req, res) => {
   const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
