@@ -1,10 +1,11 @@
 import { Router } from "express";
 import Products from "../model/product.js"
+import adminOnly from "../middleware/adminOnly.js"
 
 const router =Router()
 
 //add the products to database
-router.post('/addproducts', async (req, res, next) => {
+router.post('/addproducts',adminOnly,async (req, res, next) => {
     try {
         const products = await Products.find({})
         const id = products.length > 0 ? products.slice(-1)[0].id + 1 : 1
@@ -24,7 +25,7 @@ router.post('/addproducts', async (req, res, next) => {
 })
 
 //delete the products from the database
-router.post("/removeproducts", async (req, res, next) => {
+router.post("/removeproducts",adminOnly,async (req, res, next) => {
     try {
         await Products.findOneAndDelete({ id: req.body.id })
         res.json({ success: true, name: req.body.name })
